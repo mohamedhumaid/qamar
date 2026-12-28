@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QAMAR — The Art of Arabic Sweets</title>
+    <meta name="description" content="QAMAR — six worlds of Arabic sweets. Kunafa, muhallebi, basbousa, baklava, dates and qahwa." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0907" />
+    <!-- critical CSS: paints the dark page + loader on the very first frame, before style.css arrives via JS -->
+    <style>
+      html, body { margin: 0; background: #0b0907; color: #f6ecd6; }
+      .loader { position: fixed; inset: 0; z-index: 100; background: radial-gradient(circle at 50% 45%, #1a140d, #070605 70%); }
+      .loader > * { visibility: hidden; }
+      html.is-loading, html.is-loading body { overflow: hidden; scrollbar-width: none; }
+      html.is-loading::-webkit-scrollbar { display: none; }
+    </style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/img/dishes/01-pistachio.webp" />
+  </head>
+  <body>
+    <!-- SVG sprites -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-moon" viewBox="0 0 64 64">
+          <path d="M42 6a27 27 0 1 0 16 44A23 23 0 0 1 42 6z" fill="currentColor" />
+        </symbol>
+        <radialGradient id="g-moon" cx="38%" cy="35%" r="70%">
+          <stop offset="0" stop-color="#fff3c4" />
+          <stop offset=".45" stop-color="#f0cf78" />
+          <stop offset="1" stop-color="#a8761f" />
+        </radialGradient>
+        <linearGradient id="g-gold" x1="0" x2="1">
+          <stop offset="0" stop-color="#8a6420" />
+          <stop offset=".5" stop-color="#f3d58a" />
+          <stop offset="1" stop-color="#8a6420" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- LOADER -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__moon"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="url(#g-moon)" /><circle class="loader__shade" cx="150" cy="80" r="88" fill="#0b0907" /></svg></div>
+      <div class="loader__word"><span>Q</span><span>A</span><span>M</span><span>A</span><span>R</span></div>
+      <div class="loader__ar">قمر</div>
+      <div class="loader__count"><span id="loaderCount">00</span>%</div>
+      <svg class="loader__ribbon" viewBox="0 0 1600 900" preserveAspectRatio="none"><path id="loaderRibbon" d="M-200 760 C 300 520, 600 980, 900 520 S 1400 120, 1800 260" /></svg>
+    </div>
+
+    <!-- NAV -->
+    <header class="nav">
+      <a href="#top" class="nav__logo" aria-label="QAMAR home">
+        <svg class="nav__crescent" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g-cres" x1=".12" y1=".08" x2=".85" y2=".95"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e2b85a"/><stop offset="1" stop-color="#a8761f"/></linearGradient><mask id="m-cres"><rect width="64" height="64" fill="#fff"/><circle cx="41.5" cy="24.5" r="23" fill="#000"/></mask></defs><circle cx="32" cy="32" r="28" fill="url(#g-cres)" mask="url(#m-cres)"/></svg>
+        <span>QAMAR</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#top">Home</a>
+        <a href="#collection">Menu</a>
+        <a href="#craft">Craft</a>
+        <a href="#build">Build</a>
+        <a href="#majlis">Majlis</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <a href="/cart.html" class="nav__cart" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <b class="nav__count" data-cart-count>0</b>
+      </a>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" id="hero" aria-label="Signature worlds">
+        <div class="hero__bg"></div>
+        <div class="hero__pattern" aria-hidden="true"></div>
+        <div class="hero__moon" aria-hidden="true"></div>
+        <h1 class="hero__word" id="heroWord" aria-live="polite"></h1>
+        <canvas class="hero__specks" id="specks" aria-hidden="true"></canvas>
+        <div class="hero__float hero__float--back" id="floatBack" aria-hidden="true"></div>
+
+        <div class="stage" id="stage">
+          <img class="stage__tray" id="tray" src="/img/hero/tray.webp" alt="" aria-hidden="true" draggable="false">
+          <div class="stage__plates" id="plates"></div>
+          <div class="serve" id="serve" aria-hidden="true">
+            <div class="serve__bits" id="serveBits"></div>
+            <img class="serve__stream" id="serveStream" src="/img/hero/coffee-stream.webp" alt="" draggable="false">
+            <img class="serve__prop" id="serveProp" alt="" draggable="false">
+          </div>
+        </div>
+
+        <div class="hero__float hero__float--front" id="floatFront" aria-hidden="true"></div>
+        <svg class="hero__ribbon" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path id="ribbon" d="M-200 700 C 200 300, 500 900, 850 450 S 1300 80, 1800 300" /></svg>
+
+        <div class="hero__copy" id="heroCopy">
+          <p class="eyebrow"><i></i>Signature world</p>
+          <h2 class="hero__title" id="heroTitle"></h2>
+          <p class="hero__body" id="heroBody"></p>
+          <a href="#collection" class="btn btn--solid">Explore dish</a>
+          <p class="hero__meta" id="heroMeta"></p>
+        </div>
+
+        <aside class="hero__ing" aria-label="Ingredients">
+          <p class="eyebrow eyebrow--r">Ingredients</p>
+          <ul id="heroIng"></ul>
+        </aside>
+
+        <div class="hero__ar" id="heroAr" aria-hidden="true"></div>
+
+        <div class="pager">
+          <button class="pager__btn" id="prev" aria-label="Previous dish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+          <div class="pager__dots" id="dots" role="tablist"></div>
+          <button class="pager__btn" id="next" aria-label="Next dish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="hero__drag"><span class="toggle"><i></i></span>Drag to explore</div>
+        <div class="hero__scroll">Scroll</div>
+      </section>
+
+      <!-- CRAFT -->
+      <section class="craft" id="craft">
+        <div class="craft__pin">
+          <div class="craft__copy">
+            <p class="eyebrow"><i></i>The craft</p>
+            <h2 class="mega">Layer<br>by layer<br><span class="gold">by hand</span></h2>
+            <p class="craft__body">Every tray of baklava is stretched, brushed and folded by hand — thirty-two leaves of phyllo, each thinner than paper, sealed with honey while it is still warm.</p>
+          </div>
+          <div class="craft__stack" id="craftStack">
+            <img class="craft__dish" src="/img/dishes/04-honey.webp" alt="Baklava Royale on a black and gold plate" />
+            <div class="craft__layer" data-l="0"><img src="/img/ing/honey/honey-drop-2.webp" alt="" /><img src="/img/ing/honey/honey-drop-4.webp" alt="" /><span><b>04</b>Wildflower honey<small>poured at 60°C</small></span></div>
+            <div class="craft__layer" data-l="1"><img src="/img/ing/pistachio/crumbs-1.webp" alt="" /><img src="/img/ing/pistachio/pistachio-2.webp" alt="" /><span><b>03</b>Aleppo pistachio<small>stone-ground</small></span></div>
+            <div class="craft__layer" data-l="2"><img src="/img/ing/honey/walnut-1.webp" alt="" /><img src="/img/ing/honey/walnut-3.webp" alt="" /><span><b>02</b>Walnut core<small>toasted, coarse</small></span></div>
+            <div class="craft__layer" data-l="3"><img src="/img/ing/honey/phyllo-1.webp" alt="" /><img src="/img/ing/honey/phyllo-2.webp" alt="" /><span><b>01</b>Phyllo × 32<small>hand-stretched</small></span></div>
+          </div>
+          <div class="craft__sugar" id="craftSugar" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- COLLECTION -->
+      <section class="collection" id="collection">
+        <div class="collection__intro">
+          <p class="eyebrow eyebrow--c"><i></i>مجموعة الشيف<i></i></p>
+          <h2 class="mega mega--3d" id="collTitle"><span>The chef's</span><span class="gold">signature</span><span>collection</span></h2>
+        </div>
+        <div class="collection__pin" id="collPin">
+          <div class="collection__head"><span class="gold">Signature</span> collection</div>
+          <div class="panels" id="panels"></div>
+        </div>
+      </section>
+
+      <!-- BUILD -->
+      <section class="build" id="build">
+        <div class="build__copy">
+          <p class="eyebrow"><i></i>Build your box</p>
+          <h2 class="mega">Six sweets<br><span class="gold">One box</span></h2>
+          <p class="craft__body">Pick a sweet to place it in the box. Fill all six compartments and we will tie it with a gold ribbon.</p>
+          <div class="build__picks" id="picks"></div>
+          <div class="build__foot">
+            <span>Box <b id="boxCount">0</b>/6</span>
+            <span>Total <b id="boxTotal">$0</b></span>
+            <button class="btn btn--line" id="boxReset">Empty box</button>
+          </div>
+        </div>
+        <div class="build__side">
+        <div class="box" id="box" aria-live="polite">
+          <div class="box__lid">QAMAR <svg><use href="#i-moon" /></svg></div>
+          <div class="box__grid" id="boxGrid"></div>
+          <div class="box__ribbon" id="boxRibbon"></div>
+        </div>
+        <div class="build__add">
+          <button class="btn btn--gold" id="boxAdd" disabled>Add box to cart</button>
+          <p class="build__hint" id="boxHint">Fill all six compartments to add the box</p>
+        </div>
+        </div>
+      </section>
+
+      <!-- MAJLIS -->
+      <section class="majlis" id="majlis">
+        <div class="majlis__pin">
+          <div class="majlis__img" id="majlisImg"></div>
+          <div class="majlis__shade" id="majlisShade"></div>
+          <div class="majlis__copy" id="majlisCopy">
+            <p class="eyebrow"><i></i>The majlis</p>
+            <h2 class="mega">More than dessert<br><span class="gold">A night to remember</span></h2>
+            <p class="majlis__body">Twelve seats around one walnut counter. Lantern light, cardamom in the air, and a menu that changes with the moon.</p>
+            <ul class="majlis__facts">
+              <li><b>12</b><span>Seats at the counter</span></li>
+              <li><b>6–2</b><span>Open every night</span></li>
+              <li><b>6</b><span>Worlds on the menu</span></li>
+            </ul>
+            <div class="majlis__cta"><a class="btn btn--gold" href="#build">Build your box</a><a class="btn btn--line" href="#collection">See the menu</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRAY -->
+      <section class="tray" id="tray">
+        <div class="tray__pin">
+          <div class="tray__table" aria-hidden="true"></div>
+          <div class="tray__stage">
+            <div class="tray__spin" id="traySpin">
+              <img class="tray__disc" src="/img/bg/tray-disc.webp" alt="" loading="lazy">
+              <div class="tray__bits" id="trayBurst" aria-hidden="true"></div>
+              <div class="tray__plates" id="trayPlates"></div>
+            </div>
+            <h2 class="tray__title" id="trayTitle"><span class="tray__ey">Six worlds · one tray</span><span class="mega">Every bite</span><em>A different night</em></h2>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="footer">
+      <svg class="footer__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60c120-40 240-40 360 0s240 40 360 0 240-40 360 0 240 40 360 0v60z" /></svg>
+      <div class="footer__float" id="footFloat" aria-hidden="true"></div>
+      <div class="footer__top">
+        <div class="footer__intro">
+          <p class="footer__eyebrow">Open tonight · 6pm – 2am</p>
+          <h2 class="footer__line">Good sweets<br><em>Great gatherings</em></h2>
+          <div class="footer__cta"><a class="btn btn--gold" href="#build">Build a box</a><a class="btn btn--line" href="#majlis">Book the majlis</a></div>
+        </div>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+            <circle cx="100" cy="100" r="96" class="stamp__ring" />
+            <g class="stamp__spin"><text><textPath href="#circ">QAMAR · THE ART OF ARABIC SWEETS · EST. 2026 · </textPath></text></g>
+            <circle cx="100" cy="100" r="44" fill="url(#g-moon)" />
+            <circle cx="122" cy="88" r="40" fill="#0f2a1e" />
+          </svg>
+        </div>
+      </div>
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="footer__logo" href="#top"><svg class="footer__crescent" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="url(#g-cres)" mask="url(#m-cres)"/></svg><span>QAMAR</span></a>
+          <p class="footer__ar" lang="ar" dir="rtl">فن الحلويات العربية</p>
+          <p class="footer__about">The art of Arabic sweets — kunafa, baklava and qahwa, served the old way.</p>
+        </div>
+        <div class="footer__col"><b>Visit</b><span>Open nightly 6pm – 2am</span><span>Longer hours in Ramadan</span></div>
+        <div class="footer__col"><b>Explore</b><a href="#collection">Menu</a><a href="#craft">Craft</a><a href="#build">Build a box</a></div>
+        <div class="footer__col"><b>Follow</b><a href="#top">Instagram</a><a href="#top">TikTok</a></div>
+        <div class="footer__col"><b>Reserve</b><a href="#majlis">Book the majlis</a><span>Private gatherings</span></div>
+      </div>
+      <div class="footer__bottom"><p class="footer__legal">© 2026 QAMAR. All rights reserved · Developed by <a class="footer__by" href="https://mshumaid.com/" target="_blank" rel="noopener">mshumaid</a></p><button class="totop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

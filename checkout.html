@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout — QAMAR</title>
+    <meta name="description" content="Complete your QAMAR order." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0907" />
+    <!-- critical CSS: paints the dark page on the very first frame, before style.css arrives via JS -->
+    <style>
+      html, body { margin: 0; background: #0b0907; color: #f6ecd6; }
+      /* keep the page hidden until shop.css arrives — otherwise the unsized logo SVG flashes huge */
+      body.shop > * { opacity: 0; }
+
+    </style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="shop">
+    <header class="nav is-solid shop-nav">
+      <a href="/" class="nav__logo" aria-label="QAMAR home">
+        <svg class="nav__crescent" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g-cres" x1=".12" y1=".08" x2=".85" y2=".95"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e2b85a"/><stop offset="1" stop-color="#a8761f"/></linearGradient><mask id="m-cres"><rect width="64" height="64" fill="#fff"/><circle cx="41.5" cy="24.5" r="23" fill="#000"/></mask></defs><circle cx="32" cy="32" r="28" fill="url(#g-cres)" mask="url(#m-cres)"/></svg>
+        <span>QAMAR</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/#collection">Menu</a>
+        <a href="/#craft">Craft</a>
+        <a href="/#build">Build</a>
+        <a href="/#majlis">Majlis</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <a href="/cart.html" class="nav__cart" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <b class="nav__count" data-cart-count>0</b>
+      </a>
+    </header>
+    <main class="shop__main" id="main">
+      <section class="shop__head">
+        <p class="eyebrow"><i></i><a href="/cart.html">Cart</a> · Checkout</p>
+        <h1 class="mega">Checkout</h1>
+      </section>
+      <div class="shop__grid" id="checkoutView"></div>
+    </main>
+    <footer class="shop__foot"><span>QAMAR · The Art of Arabic Sweets</span><span>قمر</span></footer>
+    <script type="module" src="/src/pages/checkout.js"></script>
+  </body>
+</html>
